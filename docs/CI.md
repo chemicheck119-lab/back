@@ -17,6 +17,8 @@ movement 입력·sequence·fail-closed 상태와 OpenAPI/fixture SHA drift 검�
 Model API, Speech API, 지도 API, 운영 DB에는 접속하지 않고 test fixture와
 MockWebServer만 사용합니다.
 
+`PostgreSQL migration and integration` job은 PostgreSQL 16 컨테이너를 띄워 같은 테스트를 다시 실행합니다. Flyway SQL과 JDBC 저장 로직을 실제 PostgreSQL에서도 검증합니다.
+
 `Docker image build and smoke` job은 Gradle job 성공 후 고정된 Java 17 base image로 multi-stage
 build를 실행하고 non-root UID, OCI revision, liveness `UP`, 외부 의존성 미구성 시 readiness
 `DOWN`을 확인합니다. image push나 배포는 수행하지 않습니다.
@@ -35,14 +37,9 @@ build를 실행하고 non-root UID, OCI revision, liveness `UP`, 외부 의존�
 성공·실패와 관계없이 JUnit XML과 Gradle HTML test report를 7일간 artifact로 보존합니다.
 테스트 데이터는 저장소의 비민감 fixture와 가짜 Secret만 사용합니다.
 
-GitHub Actions check 이름은 `Backend CI / Gradle test and contract verification`과
-`Backend CI / Docker image build and smoke`입니다. branch protection의 required check 지정은
-두 workflow가 `develop`에서 안정적으로 실행된 것을 확인한 뒤 별도 저장소 설정으로 적용합니다.
+백엔드 검증 항목은 [Backend CI 워크플로](../.github/workflows/backend-ci.yml)에서 관리합니다. 게이트웨이의 Node.js 테스트는 [ClawOps 게이트웨이 저장소](https://github.com/chemicheck119-lab/clawops-gateway)에서 실행합니다.
 
 ## 아직 포함하지 않는 범위
 
 - #8의 live provider·cache·rate limit·재탐색 임계값 테스트
-- #9 선택된 DB migration·transaction·restart persistence 테스트
 - staging의 실제 FE→BE→AI·지도·DB E2E
-
-이 항목은 #8·#9 구현과 #10 후속 단계, #11 배포 검증에서 추가합니다.
