@@ -1,5 +1,7 @@
 # API 명세서 - 반응성 판정 / 시설 조회
 
+> **v0.2 보관 문서**. 아래 표의 상태와 응답 예시는 v0.2 작성 당시 기준입니다. `POST /api/compatibility/check`는 현재 `410 Gone`을 반환합니다. 현재 대시보드 API는 [BFF OpenAPI](../../contracts/dashboard-bff-v1.openapi.json)에서 확인할 수 있습니다.
+
 | 이름 | Method | Endpoint | Status |
 |---|---|---|---|
 | 물질 반응성/혼재 판정 | POST | /api/compatibility/check | 개발 완료 (v0.2, 유별 데이터 대기중) |
